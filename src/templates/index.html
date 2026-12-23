@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Navigation — Local Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Screen-reader announcements (updated only on state/action changes) -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar glass" role="banner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 11V6a2 2 0 0 0-4 0v5"></path>
+          <path d="M14 10V4a2 2 0 0 0-4 0v6"></path>
+          <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">Gesture Navigation</h1>
+        <p class="brand-sub">Local preview &middot; 127.0.0.1</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="state-pill state-idle" id="state-pill" role="status">
+        <span class="state-dot" aria-hidden="true"></span>
+        <span id="state-label">Idle</span>
+      </span>
+
+      <button type="button" class="primary-btn topbar-toggle" id="btn-toggle-engine" aria-pressed="false">
+        <span id="btn-toggle-label">Start Camera</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout" id="main-content">
+    <!-- Primary camera stage -->
+    <section class="stage-section" aria-label="Camera preview">
+      <div class="camera-frame">
+        <img id="video-stream" src="/video_feed" alt="Local webcam preview with hand landmarks" />
+
+        <div class="camera-overlay" id="camera-overlay" role="status">
+          <div class="overlay-card">
+            <h2 class="overlay-title" id="overlay-title">Camera is paused</h2>
+            <p class="overlay-desc" id="overlay-desc">Select Start Camera to begin local hand tracking. Frames stay on this device.</p>
+            <button type="button" class="primary-btn" id="btn-overlay-start">Start Camera</button>
+          </div>
+        </div>
+
+        <div class="camera-footer-bar">
+          <span class="meta-chip" id="chip-fps">FPS: —</span>
+          <span class="meta-chip" id="chip-cooldown">Cooldown: Ready</span>
+        </div>
+      </div>
+
+      <details class="glass collector-panel">
+        <summary class="collector-summary">Dataset tools (optional)</summary>
+        <div class="collector-body">
+          <div class="collector-row" role="group" aria-label="Target gesture label">
+            <button type="button" class="chip-btn active" data-label="SELECT">SELECT <span class="count" id="count-SELECT">0</span></button>
+            <button type="button" class="chip-btn" data-label="BACK">BACK <span class="count" id="count-BACK">0</span></button>
+            <button type="button" class="chip-btn" data-label="OPEN">OPEN <span class="count" id="count-OPEN">0</span></button>
+            <button type="button" class="chip-btn" data-label="NONE">NONE <span class="count" id="count-NONE">0</span></button>
+          </div>
+          <div class="collector-row" role="group" aria-label="Recording controls">
+            <button type="button" class="secondary-btn" data-control="start">Record</button>
+            <button type="button" class="secondary-btn" data-control="stop">Pause</button>
+            <button type="button" class="secondary-btn" data-control="save">Save CSV</button>
+            <button type="button" class="secondary-btn" data-control="clear">Clear</button>
+            <button type="button" class="secondary-btn" id="btn-train-model">Retrain</button>
+          </div>
+          <p class="collector-status" id="collector-status">Idle &middot; 0 unsaved frames</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Side panel -->
+    <aside class="sidebar" aria-label="Detection details and gesture guide">
+      <section class="glass card" aria-labelledby="heading-live">
+        <h2 class="card-heading" id="heading-live">Live Detection</h2>
+        <div class="metric-primary">
+          <span class="metric-label">Detected gesture</span>
+          <strong class="metric-gesture" id="detected-gesture">—</strong>
+        </div>
+
+        <div class="confidence-block">
+          <div class="confidence-row">
+            <span class="metric-label">Confidence</span>
+            <span class="metric-num" id="confidence-value">—</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-label="Detected gesture confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidence-track">
+            <div class="meter-fill" id="confidence-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="metric-secondary">
+          <span class="metric-label">Last action</span>
+          <span class="metric-action" id="last-action">None yet</span>
+        </div>
+      </section>
+
+      <section class="glass card" aria-labelledby="heading-guide">
+        <h2 class="card-heading" id="heading-guide">Gesture Guide</h2>
+        <ul class="guide-list">
+          <li>
+            <span class="guide-key">SELECT</span>
+            <span class="guide-desc">Index finger up &rarr; Enter</span>
+          </li>
+          <li>
+            <span class="guide-key">BACK</span>
+            <span class="guide-desc">Thumbs up / fist &rarr; Esc</span>
+          </li>
+          <li>
+            <span class="guide-key">OPEN</span>
+            <span class="guide-desc">Open palm + swipe &rarr; Alt+Left/Right or scroll</span>
+          </li>
+          <li>
+            <span class="guide-key">NONE</span>
+            <span class="guide-desc">Relaxed hand &rarr; No action</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="glass card" aria-labelledby="heading-recent">
+        <h2 class="card-heading" id="heading-recent">Recent Actions</h2>
+        <ul class="recent-list" id="recent-list">
+          <li class="recent-empty">No actions recorded in this session yet.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Sticky bottom control bar for narrow viewports -->
+  <div class="mobile-bar glass" aria-label="Camera control">
+    <span class="mobile-state" id="mobile-state-label">Idle</span>
+    <button type="button" class="primary-btn" id="btn-mobile-toggle" aria-pressed="false">
+      <span id="btn-mobile-label">Start Camera</span>
+    </button>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

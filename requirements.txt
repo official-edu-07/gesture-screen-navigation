@@ -1,0 +1,7 @@
+opencv-python
+mediapipe==0.10.14
+scikit-learn==1.9.1
+pandas
+numpy
+pyautogui
+joblib

@@ -1,0 +1,28 @@
+# Python Bytecode & Environment Exclusions
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+.env
+*.log
+
+# Local Machine Learning Datasets
+data/
+dataset/
+dataset/raw/
+*.csv
+
+# Model Binaries & Serialized Artifacts
+models/
+*.pkl
+
+# IDE & OS Metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

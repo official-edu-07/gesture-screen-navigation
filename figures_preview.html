@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4 Results & Discussion - Academic Figures Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #0ea5e9;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 24px;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .meta-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .meta-box strong { color: #ffffff; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .figure-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .figure-card:hover {
+      border-color: var(--primary);
+    }
+    .card-header {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .figure-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .figure-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      background: #0284c7;
+      border-radius: 6px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .img-container {
+      background: #ffffff;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-in;
+    }
+    .img-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card-footer {
+      padding: 18px 24px;
+      background: var(--card-bg);
+    }
+    .caption {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.2);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge">Chapter 4 – Results and Discussion</div>
+        <h1>GESTURE-BASED SCREEN NAVIGATION USING MACHINE LEARNING</h1>
+        <div class="subtitle">Complete Master Pipeline & Step-by-Step Technical Figures for Thesis Report Insertion</div>
+      </div>
+      <div class="meta-box">
+        <div><strong>Resolution:</strong> 300 DPI High-Definition</div>
+        <div><strong>Formats:</strong> PNG (Raster) & SVG (Vector)</div>
+        <div><strong>Directory:</strong> <code>figures/</code></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Master Figure -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.1: Master Pipeline Architecture (Complete 16:9 Landscape)</div>
+          <div class="figure-tag" style="background:#16a34a;">Master Figure</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_1_Master_Pipeline.png" target="_blank">
+            <img src="figures/Figure_4_1_Master_Pipeline.png" alt="Figure 4.1 Master Pipeline Architecture">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.1:</strong> Comprehensive end-to-end architecture of the proposed real-time gesture-based screen navigation system. Shows optical frame capture (OpenCV), upstream perception & 21 landmark extraction (MediaPipe Hands), translation-invariant coordinate normalization, dual-branch analysis (Random Forest classifier for spatial static poses and 15-frame sliding deque for dynamic horizontal swipes), deterministic OS key injection (PyAutoGUI), and the Chapter 4 evaluation & discussion framework.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_1_Master_Pipeline.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_1_Master_Pipeline.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.2: Step 1 – Real-Time Visual Data Acquisition & Gesture Input</div>
+          <div class="figure-tag">Step 1</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_2_Step1_Visual_Input.png" target="_blank">
+            <img src="figures/Figure_4_2_Step1_Visual_Input.png" alt="Figure 4.2 Step 1 Visual Input">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.2:</strong> Hardware acquisition setup showing 720p optical sensor Field-of-View (FOV) cone projecting onto the user's hand and the four core gesture classes: Fist (static pause), Thumbs Up (static confirmation), and multi-frame Swipe Left / Right temporal sequences.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_2_Step1_Visual_Input.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_2_Step1_Visual_Input.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.3: Step 2 – MediaPipe Hands 21 3D Landmark Skeletal Extraction</div>
+          <div class="figure-tag">Step 2</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_3_Step2_MediaPipe_Landmarks.png" target="_blank">
+            <img src="figures/Figure_4_3_Step2_MediaPipe_Landmarks.png" alt="Figure 4.3 Step 2 MediaPipe Landmarks">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.3:</strong> MediaPipe Hands topological model showing all 21 landmark nodes (wrist origin L0 through finger extremity joints L1–L20), skeletal bone connections, 3D coordinate encoding Li = (xi, yi, zi), and continuous 63-dimensional feature space compression.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_3_Step2_MediaPipe_Landmarks.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_3_Step2_MediaPipe_Landmarks.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.4: Step 3 – Feature Processing & Translation-Invariant Coordinate Normalization</div>
+          <div class="figure-tag">Step 3</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_4_Step3_Coordinate_Normalization.png" target="_blank">
+            <img src="figures/Figure_4_4_Step3_Coordinate_Normalization.png" alt="Figure 4.4 Step 3 Coordinate Normalization">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.4:</strong> Mathematical formulation and geometric illustration of translation-invariant coordinate normalization. Demonstrates how subtracting wrist anchor coordinates L0 maps the wrist strictly to (0,0,0), eliminating camera position bias across the field of view.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_4_Step3_Coordinate_Normalization.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_4_Step3_Coordinate_Normalization.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.5: Step 4 – Dynamic Gesture Temporal Sliding Window & Swipe Detection</div>
+          <div class="figure-tag">Step 4</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_5_Step4_Temporal_Swipe_Analysis.png" target="_blank">
+            <img src="figures/Figure_4_5_Step4_Temporal_Swipe_Analysis.png" alt="Figure 4.5 Step 4 Temporal Analysis">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.5:</strong> Multi-frame temporal motion analysis utilizing a 15-frame sliding window buffer (collections.deque). Explains trajectory displacement vectors (delta x, delta y), threshold gating conditions (|delta x| > 0.25, |delta y| < 0.20), and the architectural decoupling of static poses from dynamic swipes.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_5_Step4_Temporal_Swipe_Analysis.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_5_Step4_Temporal_Swipe_Analysis.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.6: Step 5 – Random Forest Machine Learning Ensemble Classifier</div>
+          <div class="figure-tag">Step 5</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_6_Step5_Random_Forest_Classifier.png" target="_blank">
+            <img src="figures/Figure_4_6_Step5_Random_Forest_Classifier.png" alt="Figure 4.6 Step 5 Random Forest">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.6:</strong> Random Forest classifier architecture showing ensemble of 100 uncorrelated decision trees trained on normalized 63-dimensional feature vectors, majority voting aggregation rule, scikit-learn hyperparameter specifications, and defense comparison against CNN and SVM models.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_6_Step5_Random_Forest_Classifier.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_6_Step5_Random_Forest_Classifier.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.7: Step 6 – Output Navigation Command Mapping & Screen Interaction</div>
+          <div class="figure-tag">Step 6</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_7_Step6_Screen_Navigation_Output.png" target="_blank">
+            <img src="figures/Figure_4_7_Step6_Screen_Navigation_Output.png" alt="Figure 4.7 Step 6 Screen Navigation">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.7:</strong> Deterministic OS key event mapping via PyAutoGUI, active viewport page transition demonstration (Page 1 to Page 2), and 1.5-second refractory debounce cooldown mechanism preventing event-loop flooding.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_7_Step6_Screen_Navigation_Output.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_7_Step6_Screen_Navigation_Output.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="figure-card">
+        <div class="card-header">
+          <div class="figure-title">Figure 4.8: Step 7 – Performance Evaluation Framework & Discussion</div>
+          <div class="figure-tag">Step 7</div>
+        </div>
+        <div class="img-container">
+          <a href="figures/Figure_4_8_Step7_Evaluation_Discussion.png" target="_blank">
+            <img src="figures/Figure_4_8_Step7_Evaluation_Discussion.png" alt="Figure 4.8 Step 7 Performance Evaluation">
+          </a>
+        </div>
+        <div class="card-footer">
+          <div class="caption">
+            <strong>Figure 4.8:</strong> Chapter 4 quantitative evaluation metrics framework (Accuracy, Precision, Recall, F1-Score, Confusion Matrix, Latency marked strictly as "To be evaluated / Measured during testing"), environmental stress factors analysis, and expected empirical observations.
+          </div>
+          <div class="actions">
+            <a class="btn" href="figures/Figure_4_8_Step7_Evaluation_Discussion.png" download>Download 300 DPI PNG</a>
+            <a class="btn btn-secondary" href="figures/Figure_4_8_Step7_Evaluation_Discussion.svg" download>Download Scalable SVG</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
